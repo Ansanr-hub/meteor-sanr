@@ -1,0 +1,17 @@
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DynamicIsland.java:1197: 错误: 从lambda 表达式引用的本地变量必须是最终变量或实际上的最终变量
+            () -> Math.round(this.xOffset.get() / sc),
+                                                  ^
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DynamicIsland.java:1198: 错误: 从lambda 表达式引用的本地变量必须是最终变量或实际上的最终变量
+            () -> Math.round(this.yOffset.get() / sc),
+                                                  ^
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DynamicIsland.java:1199: 错误: 从lambda 表达式引用的本地变量必须是最终变量或实际上的最终变量
+            v -> this.xOffset.set(Math.round(v * sc)),
+                                                 ^
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DynamicIsland.java:1200: 错误: 从lambda 表达式引用的本地变量必须是最终变量或实际上的最终变量
+            v -> this.yOffset.set(Math.round(v * sc)));
+                                                 ^
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+4 个错误
