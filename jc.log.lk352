@@ -1,0 +1,35 @@
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:315: 错误: 找不到符号
+                int col = 0xFF000000 | (lerpColor(c1, c2, dx / 8f) & 0xFFFFFF);
+                                        ^
+  符号:   方法 lerpColor(int,int,float)
+  位置: 类 DetailArmorBar
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:343: 错误: 找不到符号
+        Integer cached = COLOR_CACHE.get(st.getItem());
+                         ^
+  符号:   变量 COLOR_CACHE
+  位置: 类 DetailArmorBar
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:346: 错误: 找不到符号
+        COLOR_CACHE.put(st.getItem(), c);
+        ^
+  符号:   变量 COLOR_CACHE
+  位置: 类 DetailArmorBar
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:636: 错误: 找不到符号
+                    g.text(mc.font, labelOf(materialTag(st), p),
+                                    ^
+  符号:   方法 labelOf(String,int)
+  位置: 类 DetailArmorBar
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:651: 错误: 找不到符号
+        String cached = TAG_CACHE.get(st.getItem());
+                        ^
+  符号:   变量 TAG_CACHE
+  位置: 类 DetailArmorBar
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:654: 错误: 找不到符号
+        TAG_CACHE.put(st.getItem(), t);
+        ^
+  符号:   变量 TAG_CACHE
+  位置: 类 DetailArmorBar
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+6 个错误
