@@ -1,0 +1,15 @@
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DynamicIsland.java:1197: 错误: 不兼容的类型: 从long转换到int可能会有损失
+        HudDrag.tick(this, x, y, Math.round(200 * scf), Math.round(48 * scf),
+                                           ^
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DynamicIsland.java:1201: 错误: 不兼容的类型: long无法转换为Integer
+            v -> this.yOffset.set(Math.round(v * scf)));
+                                            ^
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DynamicIsland.java:1200: 错误: 不兼容的类型: long无法转换为Integer
+            v -> this.xOffset.set(Math.round(v * scf)),
+                                            ^
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+注: 某些消息已经过简化; 请使用 -Xdiags:verbose 重新编译以获得完整输出
+3 个错误
