@@ -1,0 +1,12 @@
+{
+  "hit": {
+    "category": "player",
+    "subtitle": "subtitles.sanr.hit",
+    "sounds": [
+      {
+        "name": "sanr:hit1",
+        "stream": false
+      }
+    ]
+  }
+}
