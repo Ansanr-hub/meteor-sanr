@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.xiaohe66.mc.meteor.lotus.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "ClickTraceMixin",
+    "CameraAnchorMixin",
+    "MeteorScreenBlurMixin",
+    "DisableAnvilMixin",
+    "AntiMisclickMixin",
+    "FakeFpsMixin",
+    "SuppressScreenMixin",
+    "SoundManagerAccessor",
+    "SoundEngineAccessor",
+    "MerchantOffersPacketAccessor",
+    "MerchantMenuAccessor",
+    "ClientPacketListenerMixin",
+    "GameModeAccessor",
+    "HudArmorMixin",
+    "BlockOutlineMixin",
+    "HitSoundMixin",
+    "ModuleToggleMsgMixin",
+    "ScreenStateMixin",
+    "ScreenRenderMixin",
+    "AvatarRendererMixin",
+    "RenderTypeAccessor"
+  ]
+}
