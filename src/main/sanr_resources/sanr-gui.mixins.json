@@ -1,0 +1,42 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.xiaohe66.mc.meteor.lotus.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "client": [
+    "ChannelAccessor",
+    "TitleScreenCreditsMixin",
+    "StringListSettingDragMixin",
+    "SettingsProgressMixin",
+    "DropdownBackdropMixin",
+    "ParticleNameMixin",
+    "SectionTitleMixin",
+    "SelectedCountMixin",
+    "DropdownOccluderMixin",
+    "GuiRendererOccludeMixin",
+    "XaeroCoordsMixin",
+    "CameraAnchorMixin",
+    "HideSkyMixin",
+    "HideBlocksMixin",
+    "HideTerrainMixin",
+    "HideBlockEntityMixin",
+    "HideEntityMixin",
+    "HideParticleMixin",
+    "HideBeaconMixin",
+    "HideSoundMixin",
+    "HideAirMixin",
+    "HideLightningFlashMixin",
+    "HideHurtTintMixin",
+    "HideCopperTickMixin",
+    "MiniHudThrottleMixin",
+    "InventoryScreenMixin",
+    "EffectsInInventoryMixin",
+    "GuiTextZhMixin",
+    "XaeroMinimapMixin",
+    "XaeroCopperGolemMixin",
+    "XaeroCopperGolemReaderMixin"
+  ]
+}
