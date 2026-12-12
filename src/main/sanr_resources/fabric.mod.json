@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "sanr",
+  "version": "1.8.34",
+  "name": "Ansanr v1.8.34 · 2026-12-04",
+  "description": "额外添加的模块（Ansanr 自制）。开工 2026-10-03，本版 2026-12-04 构建（第 63 天）。",
+  "authors": [
+    "Ansanr"
+  ],
+  "contact": {},
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "com.xiaohe66.mc.meteor.lotus.Sanr"
+    ]
+  },
+  "mixins": [
+    "sanr.mixins.json",
+    "sanr-catppuccin.mixins.json",
+    "sanr-gui.mixins.json"
+  ],
+  "icon": "assets/sanr/icon.png",
+  "custom": {
+    "meteor-client:color": "255,138,196"
+  },
+  "depends": {
+    "java": ">=25",
+    "minecraft": "26.2",
+    "meteor-client": "*"
+  }
+}
