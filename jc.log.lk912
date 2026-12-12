@@ -1,0 +1,20 @@
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\SprintDisplay.java:105: 错误: 找不到符号
+        if (mc.screen != null) return;                        // 开界面时不拖
+              ^
+  符号:   变量 screen
+  位置: 类型为Minecraft的变量 mc
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\SprintDisplay.java:108: 错误: 找不到符号
+        if (event.action == KeyAction.RELEASE) {
+                                     ^
+  符号:   变量 RELEASE
+  位置: 类 KeyAction
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\SprintDisplay.java:112: 错误: 找不到符号
+        if (event.action != KeyAction.PRESS) return;
+                                     ^
+  符号:   变量 PRESS
+  位置: 类 KeyAction
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+3 个错误
