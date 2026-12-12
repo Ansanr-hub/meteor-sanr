@@ -1,0 +1,136 @@
+/*
+ * sanr：毛玻璃测试（方案 C 原型 v2）
+ */
+package com.xiaohe66.mc.meteor.lotus;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.GpuSampler;
+import com.mojang.blaze3d.textures.GpuTextureView;
+import meteordevelopment.meteorclient.events.render.Render2DEvent;
+import meteordevelopment.meteorclient.settings.BoolSetting;
+import meteordevelopment.meteorclient.settings.IntSetting;
+import meteordevelopment.meteorclient.settings.Setting;
+import meteordevelopment.meteorclient.settings.SettingGroup;
+import meteordevelopment.meteorclient.systems.modules.Module;
+import meteordevelopment.orbit.EventHandler;
+
+/**
+ * 「毛玻璃测试」v2 —— 方案 C 原型（修正版）。
+ *
+ * <h2>v1 为什么崩</h2>
+ * 在 {@code Render2DEvent}（GUI 渲染中）里 blit 主 target ——
+ * 那时主 target 正被当作 render attachment，同时当 texture 读 →
+ * {@code VK_ERROR_DEVICE_LOST}。
+ *
+ * <h2>v2 的修正</h2>
+ * blit 的时机挪到<b>「世界渲染完、{@code GuiRenderer.render()} 还没开始」</b>，
+ * 由 {@code mixin/BlurCaptureMixin} 在 {@code GameRenderer.render} 里注入完成 ——
+ * 那时主 target 既已定稿、又没被 GUI 占用，可以安全读。
+ *
+ * <p>两边通过 {@link #captureMainTarget(RenderTarget)} 交接：
+ * mixin 抓（每帧一次）→ 模块在 Render2DEvent 里模糊 + 贴到屏幕。
+ */
+public class BlurGlassTest extends Module {
+
+    private static BlurGlassTest INSTANCE;
+
+    public static BlurGlassTest get() {
+        return INSTANCE;
+    }
+
+    public final SettingGroup sgMain;
+
+    public final Setting<Integer> testX = new IntSetting.Builder()
+        .name("测试区 X").defaultValue(40).range(-2000, 4000).sliderRange(0, 800).build();
+    public final Setting<Integer> testY = new IntSetting.Builder()
+        .name("测试区 Y").defaultValue(40).range(-2000, 4000).sliderRange(0, 800).build();
+    public final Setting<Integer> testW = new IntSetting.Builder()
+        .name("测试区宽").defaultValue(240).range(16, 1000).sliderRange(16, 600).build();
+    public final Setting<Integer> testH = new IntSetting.Builder()
+        .name("测试区高").defaultValue(150).range(16, 1000).sliderRange(16, 600).build();
+
+    public final Setting<Boolean> show = new BoolSetting.Builder()
+        .name("显示测试图")
+        .description("在左上角画一块模糊画面，用于确认毛玻璃管线是否工作。")
+        .defaultValue(true)
+        .build();
+
+    // ---------------------------------------------------------------- 抓取交接
+
+
+    public BlurGlassTest() {
+        super(Sanr.SANR, "毛玻璃测试", "方案 C 原型 v2：世界画面在 GUI 前抓取，再模糊贴回。");
+
+        INSTANCE = this;
+
+        sgMain = this.settings.getDefaultGroup();
+        sgMain.add((Setting) testX);
+        sgMain.add((Setting) testY);
+        sgMain.add((Setting) testW);
+        sgMain.add((Setting) testH);
+        sgMain.add((Setting) show);
+    }
+
+    @Override
+    public void onActivate() {
+        System.out.println("[sanr 毛玻璃] 已激活（画面由 GlassService 统一抓取）");
+    }
+
+    @Override
+    public void onDeactivate() {
+        GlassService.release();
+    }
+
+    // ---------------------------------------------------------------- 绘制
+
+    @EventHandler
+    private void onRender2D(Render2DEvent event) {
+        try {
+            GpuTextureView tex = GlassService.blurredTexture();
+            if (tex == null) return;
+
+            // UV 基准用 GUI 逻辑分辨率（与下面的绘制坐标同一坐标系）
+            int w = event.screenWidth;
+            int h = event.screenHeight;
+            if (w <= 0 || h <= 0) return;
+
+            GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+            int x = this.testX.get();
+            int y = this.testY.get();
+            int bw = this.testW.get();
+            int bh = this.testH.get();
+
+            int rx1 = x + bw;
+            int ry1 = y + bh;
+            // 语义见 BlitRenderState：(x0,y0,x1,y1) + (u0,u1,v0,v1)
+            float u0 = (float) x / w;
+            float u1 = (float) rx1 / w;
+            // framebuffer 纹理原点在左下，GUI 的 y 向下 → V 翻转
+            float v0 = 1f - (float) ry1 / h;
+            float v1 = 1f - (float) y / h;
+
+            event.graphics.blit(tex, sampler, x, y, rx1, ry1, u0, u1, v0, v1);
+        }
+        catch (Throwable t) {
+            System.out.println("[sanr 毛玻璃] 绘制失败: " + t);
+        }
+    }
+
+    /** 不做池化的最小资源分配器（原型够用）。 */
+    private static final class SimpleAllocator
+        implements com.mojang.blaze3d.resource.GraphicsResourceAllocator {
+
+        @Override
+        public <T> T acquire(com.mojang.blaze3d.resource.ResourceDescriptor<T> descriptor) {
+            T v = descriptor.allocate();
+            descriptor.prepare(v);
+            return v;
+        }
+
+        @Override
+        public <T> void release(com.mojang.blaze3d.resource.ResourceDescriptor<T> descriptor, T value) {
+            descriptor.free(value);
+        }
+    }
+}
