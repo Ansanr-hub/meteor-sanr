@@ -1,0 +1,20 @@
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:414: 错误: 已在类 DetailArmorBar中定义了变量 totalLabelCache
+    private static String totalLabelCache = null;
+                          ^
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:415: 错误: 已在类 DetailArmorBar中定义了变量 totalLabelValue
+    private static int totalLabelValue = -1;
+                       ^
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:417: 错误: 已在类 DetailArmorBar中定义了方法 totalLabel(int)
+    private static String totalLabel(int armor) {
+                          ^
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:426: 错误: 已在类 DetailArmorBar中定义了变量 PCT_CACHE
+    private static final String[] PCT_CACHE = new String[101];
+                                  ^
+C:\Users\Administrator\WorkBuddy\2026-10-03-19-47-16\Lotus_26.2_Port\src\main\java\com\xiaohe66\mc\meteor\lotus\DetailArmorBar.java:372: 错误: 非法前向引用
+        for (int i = 0; i <= 100; i++) PCT_CACHE[i] = i + "%";
+                                       ^
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+5 个错误
