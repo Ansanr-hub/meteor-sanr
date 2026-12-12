@@ -1,0 +1,46 @@
+plugins {
+    id 'fabric-loom' version '1.18.2'
+    id 'java'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // 26.2 本体官方即为可读命名（未混淆），Mojang 与 yarn 均无 mappings，故用恒等映射
+    mappings files('identity-mappings.tiny')
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Meteor Client 26.2-23（本地 jar 编译依赖，官方 maven 未发布 26.2 构件）
+    compileOnly files('libs/meteor-client-26.2-23.jar')
+    compileOnly files('libs/baritone-26.2-meteor.jar')
+    compileOnly files('libs/deps/orbit.jar')
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(project.java_version as int)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = project.java_version as int
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
